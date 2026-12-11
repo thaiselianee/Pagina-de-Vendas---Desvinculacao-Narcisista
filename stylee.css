@@ -2109,6 +2109,11 @@ display: none;
 
 }
 
+@media (min-width: 1001px) and (max-width: 1200px) {
+    .desv-video-area {
+        transform: scale(1.06);
+    }
+}
 
 /* =====================================================
    1. TABLETS E NOTEBOOKS — ATÉ 1000px
