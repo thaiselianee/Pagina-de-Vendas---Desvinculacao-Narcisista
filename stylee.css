@@ -356,8 +356,7 @@ transform-origin: center;
     position: relative;
 
     width: 100%;
-    aspect-ratio: 16 / 9;
-
+aspect-ratio: 16 / 9.5;
     overflow: hidden;
 
     border: 2px solid var(--gold);
