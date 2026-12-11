@@ -2201,12 +2201,13 @@ display: none;
         text-align: center;
     }
 
-    .desv-video-area {
-        width: 100%;
-        max-width: 680px;
-        margin: 0 auto;
-    }
-
+   .desv-video-area {
+    width: 100%;
+    max-width: 680px;
+    margin: 0 auto;
+    transform: none;
+    transform-origin: center;
+}
     .desv-video-frame {
         width: 100%;
         margin-top: 0;
