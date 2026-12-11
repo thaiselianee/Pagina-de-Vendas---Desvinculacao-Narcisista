@@ -1,3 +1,4 @@
+
 (() => {
 
   // =========================================
@@ -9,11 +10,12 @@
   const initialFooterSlot = document.querySelector("#desv-initial-footer-slot");
   const finalFooterSlot = document.querySelector("#desv-final-footer-slot");
 
-  // VÍDEO
-  const video = document.querySelector(".desv-video-frame video");
+  // YOUTUBE
+  const videoContainer = document.querySelector("#desv-vsl-player");
 
   // FAQ
   const faqSection = document.querySelector("#desv-faq");
+
   const faqCards = faqSection
     ? faqSection.querySelectorAll(".desv-faq-card")
     : [];
@@ -65,7 +67,6 @@
 
     }
 
-    // Pequeno intervalo antes de começar a escrita
     setTimeout(typeRevealText, 200);
 
   }
@@ -80,10 +81,13 @@
     !copyright ||
     !initialFooterSlot ||
     !finalFooterSlot ||
-    !video
+    !videoContainer
   ) {
+
     console.error("Elementos da página Desvinculação não encontrados.");
+
     return;
+
   }
 
 
@@ -91,7 +95,7 @@
   // CONFIGURAÇÕES
   // =========================================
 
-  const RELEASE_SECONDS = 5;
+  const YOUTUBE_VIDEO_ID = "X_Fx4aGdrUc";
 
   const FAQ_TRANSITION_TIME = 450;
 
@@ -106,6 +110,8 @@
 
   let faqAnimating = false;
 
+  let player = null;
+
 
   // =========================================
   // LIBERAÇÃO DO CONTEÚDO
@@ -117,7 +123,7 @@
 
     released = true;
 
-    // Libera o conteúdo
+    // Libera as próximas seções
     content.classList.add("released");
 
     // Move o copyright para o local final
@@ -127,27 +133,95 @@
 
 
   // =========================================
-  // LIBERAR AOS 5 SEGUNDOS DE REPRODUÇÃO
+  // CARREGAR API DO YOUTUBE
   // =========================================
 
-  video.addEventListener("timeupdate", () => {
+  function loadYouTubeAPI() {
 
-    if (video.currentTime >= RELEASE_SECONDS) {
+    const tag = document.createElement("script");
+
+    tag.src = "https://www.youtube.com/iframe_api";
+
+    const firstScript = document.getElementsByTagName("script")[0];
+
+    firstScript.parentNode.insertBefore(tag, firstScript);
+
+  }
+
+
+  // =========================================
+  // INICIALIZAR PLAYER DO YOUTUBE
+  // =========================================
+
+  window.onYouTubeIframeAPIReady = function () {
+
+    player = new YT.Player("desv-vsl-player", {
+
+      videoId: YOUTUBE_VIDEO_ID,
+
+      playerVars: {
+
+        autoplay: 1,
+
+        controls: 1,
+
+        playsinline: 1,
+
+        rel: 0,
+
+        enablejsapi: 1
+
+      },
+
+      events: {
+
+        onReady: onYouTubePlayerReady,
+
+        onStateChange: onYouTubePlayerStateChange
+
+      }
+
+    });
+
+  };
+
+
+  // =========================================
+  // VÍDEO PRONTO
+  // =========================================
+
+  function onYouTubePlayerReady(event) {
+
+    // Silencia para permitir autoplay
+    event.target.mute();
+
+    // Inicia a reprodução automaticamente
+    event.target.playVideo();
+
+  }
+
+
+  // =========================================
+  // DETECTAR FINAL DO VÍDEO
+  // =========================================
+
+  function onYouTubePlayerStateChange(event) {
+
+    // YT.PlayerState.ENDED = vídeo finalizado
+    if (event.data === YT.PlayerState.ENDED) {
+
       releaseSections();
+
     }
 
-  });
+  }
 
 
   // =========================================
-  // LIBERAR CASO O VÍDEO TERMINE
+  // INICIAR CARREGAMENTO DO YOUTUBE
   // =========================================
 
-  video.addEventListener("ended", () => {
-
-    releaseSections();
-
-  });
+  loadYouTubeAPI();
 
 
   // =========================================
@@ -197,7 +271,9 @@
     });
 
   }, {
+
     threshold: 0.12
+
   });
 
 
@@ -269,9 +345,7 @@
       const nextCard = faqCards[newIndex];
 
 
-      // -----------------------------------------
       // ANIMAÇÃO DO CARD ATUAL
-      // -----------------------------------------
 
       currentCard.style.transition =
         `opacity ${FAQ_TRANSITION_TIME}ms ease, transform ${FAQ_TRANSITION_TIME}ms ease`;
@@ -282,9 +356,7 @@
         `translateX(${-direction * 35}px)`;
 
 
-      // -----------------------------------------
       // PREPARAR PRÓXIMO CARD
-      // -----------------------------------------
 
       nextCard.style.transition = "none";
 
@@ -296,18 +368,14 @@
         `translateX(${direction * 35}px)`;
 
 
-      // -----------------------------------------
       // TROCAR CARD
-      // -----------------------------------------
 
       currentCard.classList.remove("is-active");
 
       nextCard.classList.add("is-active");
 
 
-      // -----------------------------------------
       // ANIMAÇÃO DE ENTRADA
-      // -----------------------------------------
 
       requestAnimationFrame(() => {
 
@@ -325,9 +393,7 @@
       });
 
 
-      // -----------------------------------------
       // FINALIZAR TRANSIÇÃO
-      // -----------------------------------------
 
       setTimeout(() => {
 
@@ -354,7 +420,6 @@
         faqAnimating = false;
 
 
-        // Atualizar indicadores
         updateFaqIndicators();
 
       }, FAQ_TRANSITION_TIME);
@@ -428,7 +493,9 @@
       touchStartX = event.changedTouches[0].screenX;
 
     }, {
+
       passive: true
+
     });
 
 
@@ -455,7 +522,9 @@
       }
 
     }, {
+
       passive: true
+
     });
 
 
