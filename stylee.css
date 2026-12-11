@@ -102,8 +102,7 @@ body {
 
     display: grid;
 
-    grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
-
+grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
     grid-template-areas:
         "brand brand"
         "headline video"
@@ -115,7 +114,7 @@ body {
         "phrase phrase"
         "copyright copyright";
 
-    column-gap: 55px;
+column-gap: 35px;
 
     align-items: center;
 
@@ -222,18 +221,18 @@ body {
 .desv-headline h1 {
     font-family: emoji;
 
-    font-size: 55px;
+    font-size: clamp(34px, 4.1vw, 55px);
 
     line-height: 1.02;
-
     font-weight: 900;
-
     letter-spacing: -1px;
 
     color: #720b22;
 
     max-width: 100%;
     margin-top: 35px;
+
+    text-wrap: balance;
 }
 
 
@@ -252,24 +251,26 @@ body {
     display: block;
 
     font-family: var(--sans);
-    font-size: 45px;
-    line-height: 0.98;
+
+    font-size: clamp(28px, 3.4vw, 45px);
+
+    line-height: 1.05;
     font-weight: 700;
     font-style: oblique;
-    letter-spacing: -0.1px;
+    letter-spacing: -0.5px;
 
     color: var(--rose-accent);
 
     max-width: 100%;
 
-    transform: scaleY(1.22);
+    transform: scaleY(1.15);
     transform-origin: left center;
 
     margin-top: 5px;
 
-    white-space: pre-wrap;
+    white-space: normal;
+    text-wrap: balance;
 }
-
 
 /* =========================================
    7. DIVISOR DOURADO
@@ -332,9 +333,8 @@ body {
     font-weight: 900;
 }
 
-
 /* =========================================
-   9. VÍDEO - COLUNA DIREITA
+   9. VÍDEO - PLAYER RESPONSIVO
 ========================================= */
 
 .desv-video-area {
@@ -344,9 +344,9 @@ body {
     max-width: 700px;
 
     justify-self: center;
-
     align-self: center;
 
+    min-width: 0;
     margin: 0;
 }
 
@@ -354,35 +354,50 @@ body {
     position: relative;
 
     width: 100%;
-
     aspect-ratio: 16 / 9;
 
     overflow: hidden;
 
+    border: 2px solid var(--gold);
     border-radius: 20px;
 
-    border: 2px solid var(--gold);
-
-    background: rgba(255, 250, 243, 0.16);
+    background: #000;
 
     box-shadow:
         0 0 0 1px rgba(243, 221, 168, 0.45),
         0 8px 25px rgba(33, 3, 8, 0.13),
         inset 0 0 12px rgba(243, 221, 168, 0.10);
 
-  margin-top: -40px;
+    margin-top: -40px;
 }
 
-/* VÍDEO DENTRO DA MOLDURA */
+/* CONTÊINER INTERNO DO YOUTUBE */
 
-.desv-video-frame video {
-    display: block;
+#desv-vsl-player {
+    position: absolute;
+
+    inset: 0;
 
     width: 100%;
     height: 100%;
+}
 
-    object-fit: cover;
+/* IFRAME DO YOUTUBE */
 
+.desv-video-frame iframe,
+.desv-video-frame video {
+    position: absolute;
+
+    inset: 0;
+
+    display: block;
+
+    width: 100% !important;
+    height: 100% !important;
+
+    max-width: 100%;
+
+    border: 0;
     border-radius: inherit;
 }
 
@@ -2554,30 +2569,23 @@ display: none;
         justify-self: center;
     }
 
-    .desv-video-frame {
-        position: relative;
 
-        width: 100%;
+.desv-video-frame {
+    position: relative;
 
-        aspect-ratio: 1.55 / 1;
+    width: 100%;
 
-        margin: 0;
-        overflow: hidden;
+    aspect-ratio: 16 / 9;
 
-        border-radius: 13px;
-        border-width: 1.5px;
-        margin-bottom: 10px;
-    }
+    margin: 0;
+    overflow: hidden;
 
-    .desv-video-frame video {
-        display: block;
+    border-radius: 13px;
+    border-width: 1.5px;
+    margin-bottom: 10px;
+}
 
-        width: 100%;
-        height: 100%;
 
-        object-fit: cover;
-        border-radius: inherit;
-    }
 
 
     /* BOTÃO PRINCIPAL */
@@ -3244,10 +3252,20 @@ display: none;
     }
 
 
+   
     /* VÍDEO */
 
+    .desv-video-area {
+        width: 100%;
+        max-width: 100%;
+    }
+
     .desv-video-frame {
-        aspect-ratio: 1.5 / 1;
+        width: 100%;
+        aspect-ratio: 16 / 9;
+
+        margin-top: 0;
+
         border-radius: 11px;
     }
 
